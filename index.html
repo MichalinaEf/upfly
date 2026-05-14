@@ -1,0 +1,613 @@
+{\rtf1\ansi\ansicpg1250\cocoartf2868
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="pl">\
+<head>\
+<meta charset="UTF-8">\
+<meta name="viewport" content="width=device-width, initial-scale=1.0">\
+<title>upfly \'97 automatyzacja AI dla hoteli</title>\
+<link rel="preconnect" href="https://fonts.googleapis.com">\
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&display=swap" rel="stylesheet">\
+<style>\
+  :root \{\
+    --bg:        #F2EFE9;\
+    --bg2:       #E9E5DD;\
+    --bg3:       #DEDAD0;\
+    --text:      #1C1917;\
+    --text-soft: #6B6560;\
+    --text-mute: #9C9590;\
+    --border:    rgba(28,25,23,0.12);\
+    --orange:    #F05A28;\
+    --pink:      #E8259A;\
+    --grad:      linear-gradient(135deg, #F05A28, #E8259A);\
+    --grad-soft: linear-gradient(135deg, rgba(240,90,40,0.1), rgba(232,37,154,0.1));\
+    --white:     #ffffff;\
+  \}\
+\
+  * \{ margin: 0; padding: 0; box-sizing: border-box; \}\
+  html \{ scroll-behavior: smooth; \}\
+\
+  body \{\
+    background: var(--bg);\
+    color: var(--text);\
+    font-family: 'Figtree', sans-serif;\
+    font-weight: 400;\
+    overflow-x: hidden;\
+    line-height: 1.6;\
+  \}\
+\
+  .grad-text \{\
+    background: var(--grad);\
+    -webkit-background-clip: text;\
+    -webkit-text-fill-color: transparent;\
+    background-clip: text;\
+  \}\
+\
+  /* NAV */\
+  nav \{\
+    position: fixed;\
+    top: 0; left: 0; right: 0;\
+    z-index: 100;\
+    padding: 20px 48px;\
+    display: flex;\
+    align-items: center;\
+    justify-content: space-between;\
+    background: rgba(242,239,233,0.92);\
+    backdrop-filter: blur(20px);\
+    border-bottom: 1px solid var(--border);\
+  \}\
+\
+  .logo \{ font-weight: 800; font-size: 22px; letter-spacing: -0.02em; color: var(--text); \}\
+  .logo .up \{ background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; \}\
+\
+  .nav-cta \{\
+    background: var(--grad);\
+    color: #fff;\
+    font-weight: 600;\
+    font-size: 13px;\
+    padding: 10px 24px;\
+    border-radius: 100px;\
+    text-decoration: none;\
+    transition: opacity 0.2s, transform 0.2s;\
+  \}\
+  .nav-cta:hover \{ opacity: 0.88; transform: translateY(-1px); \}\
+\
+  /* HERO */\
+  .hero \{\
+    min-height: 100vh;\
+    padding: 140px 48px 80px;\
+    position: relative;\
+    overflow: hidden;\
+    display: flex;\
+    flex-direction: column;\
+    justify-content: center;\
+  \}\
+\
+  .blob \{ position: absolute; border-radius: 50%; filter: blur(100px); pointer-events: none; opacity: 0.3; \}\
+  .blob-1 \{ width: 480px; height: 480px; background: #F05A28; top: -120px; right: -80px; animation: floatblob 9s ease-in-out infinite; \}\
+  .blob-2 \{ width: 360px; height: 360px; background: #E8259A; bottom: 0; left: -60px; animation: floatblob 11s ease-in-out infinite reverse; \}\
+\
+  @keyframes floatblob \{\
+    0%,100% \{ transform: translate(0,0); \}\
+    50% \{ transform: translate(16px,-24px); \}\
+  \}\
+\
+  .hero-pill \{\
+    display: inline-flex;\
+    align-items: center;\
+    gap: 8px;\
+    background: var(--white);\
+    border: 1px solid var(--border);\
+    border-radius: 100px;\
+    padding: 7px 16px;\
+    width: fit-content;\
+    margin-bottom: 32px;\
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);\
+    animation: fadeUp 0.5s ease both;\
+  \}\
+\
+  .pill-dot \{ width: 7px; height: 7px; border-radius: 50%; background: var(--orange); animation: blink 2s ease-in-out infinite; \}\
+\
+  @keyframes blink \{ 0%,100% \{ opacity:1; \} 50% \{ opacity:0.3; \} \}\
+\
+  .hero-pill span \{\
+    font-size: 12px;\
+    font-weight: 600;\
+    letter-spacing: 0.08em;\
+    text-transform: uppercase;\
+    color: var(--text-soft);\
+  \}\
+\
+  h1 \{\
+    font-weight: 800;\
+    font-size: clamp(46px, 6.5vw, 84px);\
+    line-height: 0.96;\
+    letter-spacing: -0.03em;\
+    margin-bottom: 24px;\
+    max-width: 780px;\
+    color: var(--text);\
+    animation: fadeUp 0.6s ease 0.1s both;\
+  \}\
+\
+  .hero-sub \{\
+    font-size: clamp(16px, 1.8vw, 19px);\
+    color: var(--text-soft);\
+    line-height: 1.7;\
+    max-width: 500px;\
+    margin-bottom: 44px;\
+    font-weight: 400;\
+    animation: fadeUp 0.6s ease 0.2s both;\
+  \}\
+\
+  .hero-btns \{ display: flex; align-items: center; gap: 20px; animation: fadeUp 0.6s ease 0.3s both; flex-wrap: wrap; \}\
+\
+  .btn-primary \{\
+    background: var(--grad);\
+    color: #fff;\
+    font-weight: 700;\
+    font-size: 15px;\
+    padding: 15px 34px;\
+    border-radius: 100px;\
+    text-decoration: none;\
+    transition: opacity 0.2s, transform 0.2s;\
+    box-shadow: 0 8px 24px rgba(240,90,40,0.2);\
+  \}\
+  .btn-primary:hover \{ opacity: 0.88; transform: translateY(-2px); \}\
+\
+  .btn-ghost \{ font-size: 14px; font-weight: 500; color: var(--text-soft); text-decoration: none; transition: color 0.2s; \}\
+  .btn-ghost:hover \{ color: var(--text); \}\
+\
+  .stats-strip \{\
+    display: flex;\
+    gap: 48px;\
+    margin-top: 72px;\
+    padding-top: 40px;\
+    border-top: 1px solid var(--border);\
+    animation: fadeUp 0.6s ease 0.4s both;\
+    flex-wrap: wrap;\
+  \}\
+\
+  .stat-num \{\
+    font-weight: 800;\
+    font-size: 34px;\
+    letter-spacing: -0.03em;\
+    background: var(--grad);\
+    -webkit-background-clip: text;\
+    -webkit-text-fill-color: transparent;\
+    background-clip: text;\
+    line-height: 1;\
+  \}\
+\
+  .stat-label \{ font-size: 13px; color: var(--text-mute); margin-top: 5px; \}\
+\
+  @keyframes fadeUp \{\
+    from \{ opacity: 0; transform: translateY(22px); \}\
+    to   \{ opacity: 1; transform: translateY(0); \}\
+  \}\
+\
+  /* SECTIONS */\
+  section \{ padding: 96px 48px; \}\
+\
+  .section-label \{\
+    font-size: 11px;\
+    font-weight: 700;\
+    letter-spacing: 0.14em;\
+    text-transform: uppercase;\
+    color: var(--orange);\
+    margin-bottom: 14px;\
+    display: block;\
+  \}\
+\
+  h2 \{\
+    font-weight: 800;\
+    font-size: clamp(30px, 3.5vw, 50px);\
+    letter-spacing: -0.025em;\
+    line-height: 1.05;\
+    margin-bottom: 14px;\
+    color: var(--text);\
+  \}\
+\
+  .section-desc \{\
+    font-size: 16px;\
+    color: var(--text-soft);\
+    line-height: 1.7;\
+    max-width: 460px;\
+    margin-bottom: 56px;\
+  \}\
+\
+  .divider \{ height: 1px; background: var(--border); margin: 0 48px; \}\
+\
+  /* STEPS */\
+  .steps \{\
+    display: grid;\
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\
+    gap: 2px;\
+    background: var(--border);\
+  \}\
+\
+  .step \{\
+    background: var(--bg);\
+    padding: 40px 32px;\
+    position: relative;\
+    overflow: hidden;\
+    transition: background 0.25s;\
+  \}\
+  .step:hover \{ background: var(--white); \}\
+\
+  .step::after \{\
+    content: '';\
+    position: absolute;\
+    top: 0; left: 0; right: 0;\
+    height: 3px;\
+    background: var(--grad);\
+    transform: scaleX(0);\
+    transform-origin: left;\
+    transition: transform 0.35s ease;\
+  \}\
+  .step:hover::after \{ transform: scaleX(1); \}\
+\
+  .step-num \{ font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--text-mute); margin-bottom: 18px; \}\
+  .step-icon \{ font-size: 28px; margin-bottom: 16px; display: block; \}\
+  .step-title \{ font-weight: 700; font-size: 17px; color: var(--text); margin-bottom: 10px; \}\
+  .step-desc \{ font-size: 14px; color: var(--text-soft); line-height: 1.7; \}\
+\
+  /* FEATURES */\
+  .features-grid \{\
+    display: grid;\
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));\
+    gap: 20px;\
+  \}\
+\
+  .feature-card \{\
+    background: var(--white);\
+    border: 1px solid var(--border);\
+    border-radius: 16px;\
+    padding: 32px;\
+    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;\
+  \}\
+  .feature-card:hover \{ border-color: rgba(240,90,40,0.3); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.07); \}\
+\
+  .feature-icon \{\
+    width: 46px; height: 46px;\
+    background: var(--grad-soft);\
+    border-radius: 12px;\
+    display: flex; align-items: center; justify-content: center;\
+    font-size: 20px; margin-bottom: 18px;\
+  \}\
+\
+  .feature-title \{ font-weight: 700; font-size: 16px; color: var(--text); margin-bottom: 8px; \}\
+  .feature-desc \{ font-size: 14px; color: var(--text-soft); line-height: 1.7; \}\
+\
+  /* FOR WHOM */\
+  .whom-section \{ background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); \}\
+\
+  .whom-grid \{ display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; \}\
+  .whom-list \{ list-style: none; display: flex; flex-direction: column; gap: 12px; \}\
+\
+  .whom-item \{\
+    display: flex; align-items: flex-start; gap: 14px;\
+    padding: 18px 20px;\
+    background: var(--white);\
+    border-radius: 12px;\
+    border: 1px solid var(--border);\
+    transition: border-color 0.2s;\
+  \}\
+  .whom-item:hover \{ border-color: rgba(240,90,40,0.25); \}\
+\
+  .whom-check \{\
+    width: 22px; height: 22px;\
+    background: var(--grad);\
+    border-radius: 50%;\
+    display: flex; align-items: center; justify-content: center;\
+    font-size: 11px; color: white; font-weight: 700;\
+    flex-shrink: 0; margin-top: 2px;\
+  \}\
+\
+  .whom-text \{ font-size: 14px; color: var(--text-soft); line-height: 1.6; \}\
+  .whom-text strong \{ color: var(--text); font-weight: 600; display: block; margin-bottom: 2px; font-size: 15px; \}\
+\
+  /* TESTIMONIALS */\
+  .testimonial-box \{\
+    background: var(--white);\
+    border: 1px solid var(--border);\
+    border-radius: 20px;\
+    padding: 40px;\
+    transition: box-shadow 0.25s;\
+  \}\
+  .testimonial-box:hover \{ box-shadow: 0 12px 32px rgba(0,0,0,0.07); \}\
+\
+  .quote-mark \{\
+    font-size: 64px; line-height: 0.7;\
+    background: var(--grad);\
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;\
+    margin-bottom: 12px; display: block; font-weight: 800;\
+  \}\
+\
+  .quote-text \{ font-size: 16px; line-height: 1.75; color: var(--text-soft); margin-bottom: 20px; font-style: italic; \}\
+  .quote-author \{ font-size: 13px; font-weight: 600; color: var(--orange); \}\
+\
+  /* FORM */\
+  .form-wrapper \{ display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; \}\
+\
+  .form-left .big-text \{\
+    font-weight: 800;\
+    font-size: clamp(34px, 3.5vw, 52px);\
+    letter-spacing: -0.025em;\
+    line-height: 1.05;\
+    color: var(--text);\
+    margin-bottom: 18px;\
+  \}\
+\
+  .form-left p \{ font-size: 15px; color: var(--text-soft); line-height: 1.7; margin-bottom: 32px; \}\
+  .contact-info \{ display: flex; flex-direction: column; gap: 10px; \}\
+  .contact-item \{ display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--text-soft); \}\
+\
+  .form-box \{\
+    background: var(--white);\
+    border: 1px solid var(--border);\
+    border-radius: 20px;\
+    padding: 36px;\
+    box-shadow: 0 4px 24px rgba(0,0,0,0.05);\
+  \}\
+\
+  .form-group \{ margin-bottom: 18px; \}\
+\
+  .form-group label \{\
+    display: block;\
+    font-size: 11px; font-weight: 700;\
+    letter-spacing: 0.1em; text-transform: uppercase;\
+    color: var(--text-mute);\
+    margin-bottom: 7px;\
+  \}\
+\
+  .form-group input,\
+  .form-group select,\
+  .form-group textarea \{\
+    width: 100%;\
+    background: var(--bg);\
+    border: 1px solid var(--border);\
+    border-radius: 10px;\
+    padding: 13px 16px;\
+    color: var(--text);\
+    font-family: 'Figtree', sans-serif;\
+    font-size: 15px;\
+    font-weight: 400;\
+    outline: none;\
+    transition: border-color 0.2s, background 0.2s;\
+    -webkit-appearance: none;\
+  \}\
+\
+  .form-group input::placeholder,\
+  .form-group textarea::placeholder \{ color: var(--text-mute); \}\
+\
+  .form-group input:focus,\
+  .form-group select:focus,\
+  .form-group textarea:focus \{ border-color: var(--orange); background: var(--white); \}\
+\
+  .form-group select option \{ background: white; color: var(--text); \}\
+  .form-group textarea \{ resize: vertical; min-height: 110px; \}\
+\
+  .form-submit \{\
+    width: 100%;\
+    background: var(--grad);\
+    color: #fff;\
+    font-family: 'Figtree', sans-serif;\
+    font-size: 15px; font-weight: 700;\
+    padding: 15px;\
+    border-radius: 100px;\
+    border: none; cursor: pointer;\
+    transition: opacity 0.2s, transform 0.2s;\
+    box-shadow: 0 8px 24px rgba(240,90,40,0.2);\
+  \}\
+  .form-submit:hover \{ opacity: 0.88; transform: translateY(-1px); \}\
+\
+  .form-note \{ text-align: center; font-size: 12px; color: var(--text-mute); margin-top: 14px; \}\
+\
+  .success-msg \{ display: none; text-align: center; padding: 40px 20px; \}\
+  .success-msg .success-icon \{ font-size: 48px; margin-bottom: 16px; display: block; \}\
+  .success-msg h3 \{ font-weight: 800; font-size: 22px; color: var(--text); margin-bottom: 10px; \}\
+  .success-msg p \{ font-size: 15px; color: var(--text-soft); line-height: 1.6; \}\
+\
+  /* FOOTER */\
+  footer \{\
+    padding: 36px 48px;\
+    border-top: 1px solid var(--border);\
+    display: flex; align-items: center; justify-content: space-between;\
+    background: var(--bg2);\
+  \}\
+\
+  .footer-logo \{ font-weight: 800; font-size: 18px; color: var(--text); letter-spacing: -0.02em; \}\
+  .footer-logo .up \{ background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; \}\
+  .footer-copy \{ font-size: 13px; color: var(--text-mute); \}\
+\
+  /* RESPONSIVE */\
+  @media (max-width: 768px) \{\
+    nav \{ padding: 18px 24px; \}\
+    .hero \{ padding: 110px 24px 60px; \}\
+    section \{ padding: 64px 24px; \}\
+    .divider \{ margin: 0 24px; \}\
+    .stats-strip \{ gap: 28px; \}\
+    .whom-grid \{ grid-template-columns: 1fr; gap: 36px; \}\
+    .form-wrapper \{ grid-template-columns: 1fr; gap: 36px; \}\
+    footer \{ flex-direction: column; gap: 10px; text-align: center; padding: 28px 24px; \}\
+  \}\
+</style>\
+</head>\
+<body>\
+\
+<nav>\
+  <div class="logo"><span class="up">up</span>fly</div>\
+  <a href="#kontakt" class="nav-cta">Bezp\uc0\u322 atna konsultacja \u8594 </a>\
+</nav>\
+\
+<section class="hero">\
+  <div class="blob blob-1"></div>\
+  <div class="blob blob-2"></div>\
+  <div class="hero-pill">\
+    <div class="pill-dot"></div>\
+    <span>Automatyzacja AI dla hoteli i apartament\'f3w</span>\
+  </div>\
+  <h1>Tw\'f3j hotel dzia\uc0\u322 a.<br><span class="grad-text">Ty odpoczywasz.</span></h1>\
+  <p class="hero-sub">Wdra\uc0\u380 amy agent\'f3w AI kt\'f3rzy obs\u322 uguj\u261  go\u347 ci, otwieraj\u261  drzwi i odpowiadaj\u261  na pytania \'97 automatycznie, 24/7. Bez Twojego udzia\u322 u.</p>\
+  <div class="hero-btns">\
+    <a href="#kontakt" class="btn-primary">Sprawd\uc0\u378  jak to dzia\u322 a \u8594 </a>\
+    <a href="#jak-to-dziala" class="btn-ghost">Zobacz przyk\uc0\u322 ady \u8595 </a>\
+  </div>\
+  <div class="stats-strip">\
+    <div class="stat"><div class="stat-num">80%</div><div class="stat-label">mniej zapyta\uc0\u324  od go\u347 ci</div></div>\
+    <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">bez Twojej obecno\uc0\u347 ci</div></div>\
+    <div class="stat"><div class="stat-num">48h</div><div class="stat-label">czas wdro\uc0\u380 enia</div></div>\
+    <div class="stat"><div class="stat-num">0 PLN</div><div class="stat-label">konsultacja wst\uc0\u281 pna</div></div>\
+  </div>\
+</section>\
+\
+<div class="divider"></div>\
+\
+<section id="jak-to-dziala">\
+  <span class="section-label">Jak to dzia\uc0\u322 a</span>\
+  <h2>Cztery kroki.<br>Jeden spokojny sen.</h2>\
+  <p class="section-desc">Nie musisz wiedzie\uc0\u263  co to API ani Make.com. My ogarniamy ca\u322 o\u347 \u263  \'97 Ty dostajesz dzia\u322 aj\u261 cy system.</p>\
+  <div class="steps">\
+    <div class="step"><div class="step-num">01</div><span class="step-icon">\uc0\u55357 \u56492 </span><div class="step-title">Bezp\u322 atna konsultacja</div><p class="step-desc">Rozmawiamy 30 minut o Twoim obiekcie. Sprawdzamy co mo\u380 na zautomatyzowa\u263  i czy mamy gotowe rozwi\u261 zanie.</p></div>\
+    <div class="step"><div class="step-num">02</div><span class="step-icon">\uc0\u9881 \u65039 </span><div class="step-title">Wdro\u380 enie w 48h</div><p class="step-desc">Konfigurujemy system pod Tw\'f3j obiekt \'97 rezerwacje, zamki, WhatsApp, instrukcje dla go\u347 ci. Bez Twojego udzia\u322 u technicznego.</p></div>\
+    <div class="step"><div class="step-num">03</div><span class="step-icon">\uc0\u55357 \u56960 </span><div class="step-title">System dzia\u322 a</div><p class="step-desc">Go\u347 \u263  dostaje automatyczne instrukcje, kod do zamka, odpowiedzi na pytania \'97 wszystko bez Twojego telefonu.</p></div>\
+    <div class="step"><div class="step-num">04</div><span class="step-icon">\uc0\u55357 \u56520 </span><div class="step-title">Ty ro\u347 niesz</div><p class="step-desc">Masz czas na to co wa\u380 ne. My monitorujemy i rozwijamy system razem z Twoim biznesem.</p></div>\
+  </div>\
+</section>\
+\
+<div class="divider"></div>\
+\
+<section>\
+  <span class="section-label">Co wdra\uc0\u380 amy</span>\
+  <h2>Wszystko czego<br>potrzebuje Tw\'f3j obiekt.</h2>\
+  <p class="section-desc">Gotowe modu\uc0\u322 y kt\'f3re \u322 \u261 czymy w jeden sprawny system. P\u322 acisz tylko za to czego potrzebujesz.</p>\
+  <div class="features-grid">\
+    <div class="feature-card"><div class="feature-icon">\uc0\u55357 \u56593 </div><div class="feature-title">Automatyczny check-in</div><p class="feature-desc">Go\u347 \u263  dostaje kod do zamka automatycznie po zameldowaniu. Integracja z TTLock, Yale i innymi. Zero kluczy, zero czekania.</p></div>\
+    <div class="feature-card"><div class="feature-icon">\uc0\u55358 \u56598 </div><div class="feature-title">Agent AI dla go\u347 ci</div><p class="feature-desc">Bot na WhatsApp/SMS kt\'f3ry odpowiada na pytania 24/7 \'97 WiFi, parking, godziny, rekomendacje. Ty \u347 pisz, on pracuje.</p></div>\
+    <div class="feature-card"><div class="feature-icon">\uc0\u55357 \u56523 </div><div class="feature-title">Automatyczne instrukcje</div><p class="feature-desc">Spersonalizowane instrukcje wysy\u322 ane przed przyjazdem, po zameldowaniu i przed wyjazdem. Zero zapomnianych informacji.</p></div>\
+    <div class="feature-card"><div class="feature-icon">\uc0\u55357 \u56496 </div><div class="feature-title">Automatyczne rozliczenia</div><p class="feature-desc">Miesi\u281 czne raporty i rozliczenia generowane automatycznie. Koniec z r\u281 cznym liczeniem na koniec miesi\u261 ca.</p></div>\
+    <div class="feature-card"><div class="feature-icon">\uc0\u11088 </div><div class="feature-title">Zbieranie opinii</div><p class="feature-desc">Automatyczne pro\u347 by o opini\u281  po wyje\u378 dzie go\u347 cia. Wi\u281 cej recenzji = wy\u380 sza pozycja na Booking.com.</p></div>\
+    <div class="feature-card"><div class="feature-icon">\uc0\u55357 \u56615 </div><div class="feature-title">Co\u347  innego?</div><p class="feature-desc">Masz proces kt\'f3ry powtarzasz w k\'f3\u322 ko? Powiedz nam o nim \'97 prawdopodobnie mo\u380 emy to zautomatyzowa\u263 .</p></div>\
+  </div>\
+</section>\
+\
+<section class="whom-section">\
+  <div class="whom-grid">\
+    <div>\
+      <span class="section-label">Dla kogo</span>\
+      <h2>Dla w\uc0\u322 a\u347 cicieli kt\'f3rzy maj\u261 <br><span class="grad-text">lepsze rzeczy do robienia.</span></h2>\
+      <p class="section-desc">upfly jest dla Ciebie je\uc0\u347 li prowadzisz obiekt i czujesz \u380 e po\u322 ow\u281  dnia sp\u281 dzasz na powtarzalnych rzeczach kt\'f3re powinien robi\u263  komputer.</p>\
+    </div>\
+    <ul class="whom-list">\
+      <li class="whom-item"><div class="whom-check">\uc0\u10003 </div><div class="whom-text"><strong>Apartamenty i pokoje na wynajem</strong>Masz 1\'9650 lokali i obs\u322 ugujesz go\u347 ci przez Booking, Airbnb lub bezpo\u347 rednio.</div></li>\
+      <li class="whom-item"><div class="whom-check">\uc0\u10003 </div><div class="whom-text"><strong>Ma\u322 e hotele i pensjonaty</strong>Do 50 pokoi, chcesz self check-in i mniej telefon\'f3w od go\u347 ci.</div></li>\
+      <li class="whom-item"><div class="whom-check">\uc0\u10003 </div><div class="whom-text"><strong>Obiekty ze smart lockami</strong>Masz TTLock, Yale lub podobny system \'97 mo\u380 emy go w pe\u322 ni zautomatyzowa\u263 .</div></li>\
+      <li class="whom-item"><div class="whom-check">\uc0\u10003 </div><div class="whom-text"><strong>W\u322 a\u347 ciciele kt\'f3rzy chc\u261  rosn\u261 \u263 </strong>Chcesz skalowa\u263  biznes bez skalowania swojego czasu pracy.</div></li>\
+    </ul>\
+  </div>\
+</section>\
+\
+<div class="divider"></div>\
+\
+<section>\
+  <span class="section-label">Efekty</span>\
+  <h2 style="margin-bottom: 48px;">Co m\'f3wi\uc0\u261  w\u322 a\u347 ciciele<br>po wdro\u380 eniu.</h2>\
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">\
+    <div class="testimonial-box">\
+      <span class="quote-mark">"</span>\
+      <p class="quote-text">Wcze\uc0\u347 niej sp\u281 dza\u322 am 2 godziny dziennie na odpowiadaniu go\u347 ciom. Teraz dostaj\u281  powiadomienie \u380 e go\u347 \u263  si\u281  zameldowa\u322  i tyle. Reszt\u261  zajmuje si\u281  system.</p>\
+      <div class="quote-author">W\uc0\u322 a\u347 cicielka apartament\'f3w, Wroc\u322 aw \'b7 8 lokali</div>\
+    </div>\
+    <div class="testimonial-box">\
+      <span class="quote-mark">"</span>\
+      <p class="quote-text">My\uc0\u347 la\u322 em \u380 e to skomplikowane. Zaj\u281 \u322 o im mniej ni\u380  2 dni, nic nie musia\u322 em konfigurowa\u263  sam. Po tygodniu nie wyobra\u380 am sobie wraca\u263  do starego systemu.</p>\
+      <div class="quote-author">W\uc0\u322 a\u347 ciciel hotelu, Karpacz \'b7 24 pokoje</div>\
+    </div>\
+  </div>\
+</section>\
+\
+<div class="divider"></div>\
+\
+<section id="kontakt">\
+  <div class="form-wrapper">\
+    <div class="form-left">\
+      <span class="section-label">Kontakt</span>\
+      <div class="big-text">Porozmawiajmy<br>o Twoim<br><span class="grad-text">obiekcie.</span></div>\
+      <p>Bezp\uc0\u322 atna konsultacja 30 minut. Sprawdzimy razem co mo\u380 na zautomatyzowa\u263  i ile czasu mo\u380 esz odzyska\u263  ka\u380 dego tygodnia.</p>\
+      <div class="contact-info">\
+        <div class="contact-item"><span>\uc0\u55357 \u56551 </span><span>hello@getupfly.com</span></div>\
+        <div class="contact-item"><span>\uc0\u9889 </span><span>Odpowiadamy w ci\u261 gu 24h</span></div>\
+        <div class="contact-item"><span>\uc0\u55356 \u56821 \u55356 \u56817 </span><span>Dzia\u322 amy na terenie ca\u322 ej Polski</span></div>\
+      </div>\
+    </div>\
+    <div class="form-box">\
+      <div id="form-content">\
+        <div class="form-group"><label>Imi\uc0\u281  i nazwisko</label><input type="text" id="name" placeholder="Anna Kowalska"></div>\
+        <div class="form-group"><label>Email</label><input type="email" id="email" placeholder="anna@mojhotel.pl"></div>\
+        <div class="form-group"><label>Telefon (opcjonalnie)</label><input type="tel" id="phone" placeholder="+48 500 000 000"></div>\
+        <div class="form-group">\
+          <label>Typ obiektu</label>\
+          <select id="type">\
+            <option value="">Wybierz...</option>\
+            <option>Apartamenty / pokoje na wynajem</option>\
+            <option>Ma\uc0\u322 y hotel / pensjonat</option>\
+            <option>Hostel</option>\
+            <option>Inne</option>\
+          </select>\
+        </div>\
+        <div class="form-group"><label>Co chcesz zautomatyzowa\uc0\u263 ?</label><textarea id="message" placeholder="Np. check-in, odpowiedzi dla go\u347 ci, rozliczenia... Napisz co zajmuje Ci najwi\u281 cej czasu."></textarea></div>\
+        <button class="form-submit" onclick="handleSubmit()">Um\'f3w bezp\uc0\u322 atn\u261  konsultacj\u281  \u8594 </button>\
+        <p class="form-note">Zero spamu. Zero zobowi\uc0\u261 za\u324 . Tylko konkretna rozmowa.</p>\
+      </div>\
+      <div class="success-msg" id="success-msg">\
+        <span class="success-icon">\uc0\u55357 \u56960 </span>\
+        <h3>Gotowe! Lecimy.</h3>\
+        <p>Odezwiemy si\uc0\u281  w ci\u261 gu 24 godzin \u380 eby um\'f3wi\u263  termin konsultacji. Do zobaczenia wkr\'f3tce!</p>\
+      </div>\
+    </div>\
+  </div>\
+</section>\
+\
+<footer>\
+  <div class="footer-logo"><span class="up">up</span>fly</div>\
+  <div class="footer-copy">\'a9 2025 upfly \'b7 Automatyzacja AI dla hotelarzy</div>\
+</footer>\
+\
+<script>\
+  function handleSubmit() \{\
+    const name = document.getElementById('name').value;\
+    const email = document.getElementById('email').value;\
+    const type = document.getElementById('type').value;\
+    if (!name || !email || !type) \{ alert('Wype\uc0\u322 nij prosz\u281 : imi\u281 , email i typ obiektu.'); return; \}\
+    document.getElementById('form-content').style.display = 'none';\
+    document.getElementById('success-msg').style.display = 'block';\
+  \}\
+\
+  document.querySelectorAll('a[href^="#"]').forEach(a => \{\
+    a.addEventListener('click', e => \{\
+      e.preventDefault();\
+      const t = document.querySelector(a.getAttribute('href'));\
+      if (t) t.scrollIntoView(\{ behavior: 'smooth' \});\
+    \});\
+  \});\
+\
+  const obs = new IntersectionObserver(entries => \{\
+    entries.forEach(e => \{\
+      if (e.isIntersecting) \{ e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; \}\
+    \});\
+  \}, \{ threshold: 0.1 \});\
+\
+  document.querySelectorAll('.feature-card, .step, .whom-item, .testimonial-box').forEach(el => \{\
+    el.style.opacity = '0';\
+    el.style.transform = 'translateY(18px)';\
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';\
+    obs.observe(el);\
+  \});\
+</script>\
+</body>\
+</html>}
